@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teste GTM - Formulário de Lead</title>
+
+  <!-- Google Tag Manager (Substitua GTM-XXXXXXX pelo seu ID) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-KGMC8W45');</script>
+  <!-- End Google Tag Manager -->
+
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: #f4f6f8; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 16px; }
+    .card { background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); width: 100%; max-width: 400px; }
+    h1 { font-size: 1.35rem; margin: 0 0 8px; color: #1a1a1a; }
+    p { font-size: 0.9rem; color: #555; margin: 0 0 20px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: #333; }
+    input { width: 100%; padding: 10px 12px; margin-bottom: 16px; border: 1px solid #ccc; border-radius: 8px; font-size: 0.95rem; }
+    input:focus { outline: none; border-color: #1a73e8; }
+    button { width: 100%; padding: 12px; background: #1a73e8; color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    button:hover { background: #1557b0; }
+    .feedback { display: none; margin-top: 16px; padding: 12px; background: #e6f4ea; color: #137333; border-radius: 8px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Google Tag Manager (noscript) (Substitua GTM-XXXXXXX pelo seu ID) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KGMC8W45"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <main class="card">
+    <h1>Cadastro de Teste GTM</h1>
+    <p>Preencha os dados abaixo para disparar o evento de envio.</p>
+
+    <form id="form-lead-teste" name="form-lead-teste" data-gtm-form="lead">
+      <label for="nome">Nome completo</label>
+      <input type="text" id="nome" name="nome" placeholder="Ex: Maria Silva" required />
+
+      <label for="email">E-mail</label>
+      <input type="email" id="email" name="email" placeholder="maria@exemplo.com" required />
+
+      <label for="telefone">Telefone</label>
+      <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required />
+
+      <button type="submit" id="btn-enviar-lead">Enviar Cadastro</button>
+    </form>
+
+    <div id="mensagem-sucesso" class="feedback">
+      Formulário enviado com sucesso! Verifique o evento no Tag Assistant.
+    </div>
+  </main>
+
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    const form = document.getElementById('form-lead-teste');
+    const feedback = document.getElementById('mensagem-sucesso');
+
+    form.addEventListener('submit', function (event) {
+      // Evita recarregar a página (que causaria erro 405 no GitHub Pages)
+      event.preventDefault();
+
+      const nome = document.getElementById('nome').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const telefone = document.getElementById('telefone').value.trim();
+
+      // Envia evento personalizado + dados para o dataLayer
+      window.dataLayer.push({
+        event: 'identification',
+        form_id: 'form-lead-teste',
+        user_data: {
+          user_id: "xzy";
+          name: nome,
+          email: email,
+          mobile_phone: telefone
+        }
+      });
+
+      feedback.style.display = 'block';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
